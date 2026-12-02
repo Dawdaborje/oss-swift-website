@@ -1,0 +1,21 @@
+{
+  "name": "swift-payroll-engine",
+  "type": "module",
+  "description": "JavaScript/TypeScript bindings (WebAssembly) for the Swift payroll engine",
+  "version": "0.3.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Dawdaborje/swift_payroll_engine"
+  },
+  "files": [
+    "swift_payroll_engine_bg.wasm",
+    "swift_payroll_engine.js",
+    "swift_payroll_engine.d.ts"
+  ],
+  "main": "swift_payroll_engine.js",
+  "types": "swift_payroll_engine.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}
