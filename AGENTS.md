@@ -1,8 +1,8 @@
 ## Project Configuration
 
 - **Language**: TypeScript
-- **Package Manager**: pnpm
-- **Add-ons**: prettier, eslint, vitest, playwright, tailwindcss, sveltekit-adapter, paraglide, ai-tools, mdsvex
+- **Package Manager**: npm
+- **Add-ons**: tailwindcss, enhanced-img, sveltekit-adapter, mdsvex, paraglide, ai-tools
 
 ---
 
