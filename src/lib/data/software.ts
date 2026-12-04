@@ -60,6 +60,26 @@ export const SOFTWARE_SUITE: SoftwareItem[] = [
 				detail: 'Use --explain to trace each line’s formula source and every variable or tag it read.'
 			}
 		]
+	},
+	{
+		slug: 'swift-tax-rules',
+		name: 'Swift Tax Rules',
+		shortName: 'Tax Rules',
+		tagline: 'Open tax rule packs for payroll calculations.',
+		description:
+			'A companion project for maintaining tax rules used alongside Swift Payroll Engine. Tax rule changes live in a dedicated, reviewable open-source repository.',
+		version: 'In development',
+		status: 'Active',
+		license: 'See repository',
+		language: 'Tax rule packs',
+		bindings: ['Payroll companion', 'Open source'],
+		repoUrl: 'https://github.com/borjes-tech/swift_tax_rules',
+		docsPath: 'https://github.com/borjes-tech/swift_tax_rules',
+		quickCommand: 'github.com/borjes-tech/swift_tax_rules',
+		highlights: [
+			{ title: 'Payroll companion', detail: 'Designed to work alongside the Swift Payroll Engine project.' },
+			{ title: 'Reviewable rules', detail: 'Tax rule updates are maintained in a dedicated public repository.' }
+		]
 	}
 ];
 
