@@ -1,6 +1,7 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
 	import { SOFTWARE_SUITE } from '../../lib/data/software';
+	import { Card } from 'flowbite-svelte';
+	import { ArrowUpRight } from '@lucide/svelte';
 </script>
 
 <svelte:head>
@@ -15,23 +16,17 @@
 
 	<div class="mt-8 grid gap-4">
 		{#each SOFTWARE_SUITE as item (item.slug)}
-			<a
-				href={resolve('/docs/swift-payroll-engine')}
-				class="group rounded-xl border border-slate-200 bg-white p-5 transition hover:border-teal-300 hover:shadow-xs"
-			>
+			<Card href={item.docsPath} size="xl" shadow="xs" class="group !max-w-none !rounded-xl !border-slate-200 !bg-white !p-5 !shadow-none transition hover:!border-teal-300 hover:!shadow-xs">
 				<div class="flex items-center justify-between">
 					<div class="flex items-center gap-2.5">
 						<h2 class="text-base font-semibold text-slate-950 group-hover:text-teal-800">
 							{item.name}
 						</h2>
-						<span class="rounded-full bg-slate-100 px-2 py-0.5 font-mono text-xs text-slate-600">
-							v{item.version}
-						</span>
 					</div>
-					<span class="text-sm font-medium text-teal-700">Read docs →</span>
+					<span class="inline-flex items-center gap-1 text-sm font-medium text-teal-700">Read project <ArrowUpRight size={15} aria-hidden="true" /></span>
 				</div>
 				<p class="mt-2 text-sm text-slate-600">{item.tagline}</p>
-			</a>
+			</Card>
 		{/each}
 	</div>
 </div>

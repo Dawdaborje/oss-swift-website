@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { SOFTWARE_SUITE, SUITE_PRINCIPLES } from '../lib/data/software';
+	import { Badge, Card } from 'flowbite-svelte';
+	import { ArrowRight, ArrowUpRight, Github } from '@lucide/svelte';
 </script>
 
 <svelte:head>
@@ -17,14 +19,14 @@
 			<h1 class="mt-6 text-5xl font-semibold leading-[1.04] tracking-[-.05em] sm:text-7xl">Business software should be <span class="text-[#a7d7bb]">easy to trust.</span></h1>
 			<p class="mt-6 max-w-xl text-base leading-7 text-white/70 sm:text-lg">OSS Swift builds focused, open-source tools for payroll and tax rules. Clear inputs, inspectable logic, dependable results.</p>
 			<div class="mt-9 flex flex-wrap gap-3">
-				<a href={resolve('/demo')} class="rounded-full bg-[#b7e3c8] px-6 py-3 text-sm font-semibold text-[#10251f] transition hover:bg-white">Try the payroll demo <span aria-hidden="true">↗</span></a>
+			<a href={resolve('/demo')} class="inline-flex items-center gap-2 rounded-full bg-[#b7e3c8] px-6 py-3 text-sm font-semibold text-[#10251f] transition hover:bg-white">Try the payroll demo <ArrowUpRight size={16} aria-hidden="true" /></a>
 				<a href="#projects" class="rounded-full border border-white/25 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10">Explore the projects</a>
 			</div>
 		</div>
 		<div class="border-l border-white/20 pl-6 lg:mb-2">
 			<p class="font-mono text-xs uppercase tracking-[.2em] text-white/50">Built in the open</p>
 			<p class="mt-4 text-2xl font-medium leading-snug">Small, composable software. No black-box calculations.</p>
-			<a href="https://github.com/borjes-tech" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center gap-2 text-sm font-medium text-[#a7d7bb] hover:text-white">Browse our GitHub <span aria-hidden="true">↗</span></a>
+			<a href="https://github.com/borjes-tech" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center gap-2 text-sm font-medium text-[#a7d7bb] hover:text-white"><Github size={16} aria-hidden="true" /> Browse our GitHub <ArrowUpRight size={14} aria-hidden="true" /></a>
 		</div>
 	</div>
 </section>
@@ -37,10 +39,11 @@
 
 	<div class="mt-8 grid gap-5 lg:grid-cols-2">
 		{#each SOFTWARE_SUITE as item, index (item.slug)}
-			<article class="flex flex-col rounded-2xl border border-[#dcded7] bg-white p-6 sm:p-8">
+			<Card size="xl" shadow="xs" class="!max-w-none !rounded-2xl !border-[#dcded7] !bg-white !p-6 !shadow-none sm:!p-8">
+				<article class="flex h-full flex-col">
 				<div class="flex items-start justify-between gap-4">
 					<div><p class="font-mono text-xs uppercase tracking-[.17em] text-[#65806e]">0{index + 1} / {item.language}</p><h3 class="mt-3 text-2xl font-semibold tracking-tight text-[#17241e]">{item.name}</h3></div>
-					<span class="shrink-0 rounded-full bg-[#edf3ed] px-3 py-1 font-mono text-xs text-[#45614f]">{item.status}</span>
+					<Badge color="green" rounded class="!bg-[#edf3ed] !px-3 !py-1 !font-mono !text-xs !font-normal !text-[#45614f]">{item.status}</Badge>
 				</div>
 				<p class="mt-4 text-sm leading-6 text-[#66716b]">{item.description}</p>
 				<div class="mt-6 grid gap-3 sm:grid-cols-2">
@@ -51,11 +54,12 @@
 				<div class="mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-[#e5e7e1] pt-5 mt-7">
 					<div class="flex flex-wrap gap-2">{#each item.bindings as binding (binding)}<span class="rounded bg-[#f3f4ef] px-2 py-1 text-[11px] text-[#66716b]">{binding}</span>{/each}</div>
 					<div class="flex items-center gap-4 text-sm font-semibold">
-						<a href={item.repoUrl} target="_blank" rel="noopener noreferrer" class="text-[#52645a] hover:text-[#17241e]">Source ↗</a>
-						{#if item.slug === 'swift-payroll-engine'}<a href={resolve('/demo')} class="text-[#276448] hover:text-[#17241e]">Try demo →</a>{/if}
+						<a href={item.repoUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[#52645a] hover:text-[#17241e]">Source <ArrowUpRight size={14} aria-hidden="true" /></a>
+						{#if item.slug === 'swift-payroll-engine'}<a href={resolve('/demo')} class="inline-flex items-center gap-1 text-[#276448] hover:text-[#17241e]">Try demo <ArrowRight size={14} aria-hidden="true" /></a>{/if}
 					</div>
 				</div>
-			</article>
+				</article>
+			</Card>
 		{/each}
 	</div>
 </section>

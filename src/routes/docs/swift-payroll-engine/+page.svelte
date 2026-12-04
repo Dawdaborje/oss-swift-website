@@ -8,6 +8,7 @@
 		PAYROLL_DOC_SECTIONS,
 		STRUCTURE_FIELDS
 	} from '../../../lib/data/payroll-docs';
+	import { ArrowRight, ArrowUpRight } from '@lucide/svelte';
 </script>
 
 <svelte:head>
@@ -44,7 +45,7 @@
 						href={resolve('/demo')}
 						class="mb-2 block rounded-md bg-teal-700 px-2.5 py-1.5 text-center font-semibold text-white transition hover:bg-teal-800"
 					>
-						Try Live Wasm Demo →
+						<span class="inline-flex items-center gap-1">Try Live Wasm Demo <ArrowRight size={14} aria-hidden="true" /></span>
 					</a>
 					<a
 						href="https://github.com/Dawdaborje/swift_payroll_engine"
@@ -52,7 +53,7 @@
 						rel="noopener noreferrer"
 						class="block py-1 hover:text-slate-900"
 					>
-						Source Repository ↗
+						<span class="inline-flex items-center gap-1">Source Repository <ArrowUpRight size={14} aria-hidden="true" /></span>
 					</a>
 					<a
 						href="https://github.com/borjes-tech/swift_tax_rules"
@@ -60,7 +61,7 @@
 						rel="noopener noreferrer"
 						class="block py-1 hover:text-slate-900"
 					>
-						swift_tax_rules ↗
+						<span class="inline-flex items-center gap-1">swift_tax_rules <ArrowUpRight size={14} aria-hidden="true" /></span>
 					</a>
 				</div>
 			</div>

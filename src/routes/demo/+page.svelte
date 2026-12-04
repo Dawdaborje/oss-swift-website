@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import PayrollPlayground from '../../lib/components/PayrollPlayground.svelte';
+	import { ArrowRight } from '@lucide/svelte';
 </script>
 
 <svelte:head>
@@ -29,7 +30,7 @@
 			href={resolve('/docs/swift-payroll-engine')}
 			class="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 transition hover:bg-slate-50"
 		>
-			Read Documentation →
+			<span class="inline-flex items-center gap-1.5">Read Documentation <ArrowRight size={14} aria-hidden="true" /></span>
 		</a>
 	</div>
 
